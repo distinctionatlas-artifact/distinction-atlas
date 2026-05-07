@@ -1,0 +1,14 @@
+{
+  "audit_negative_controls": [
+    "permuted_audit_within_challenge",
+    "irrelevant_audit_noise"
+  ],
+  "benchmark": "DistinctionAtlas",
+  "mode": "stress_tests",
+  "n_challenges": 48,
+  "outputs": {
+    "paper_audit_control_table": "outputs/stress_tests/paper_audit_control_table.csv",
+    "paper_stress_table": "outputs/stress_tests/paper_stress_table.csv"
+  },
+  "version": "0.4.4"
+}

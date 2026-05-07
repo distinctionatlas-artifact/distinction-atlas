@@ -1,0 +1,28 @@
+{
+  "mechanisms": [
+    {
+      "name": "null_stationary",
+      "purpose": "Control case: no persistent latent split. Useful for measuring false regime readout."
+    },
+    {
+      "name": "manifest_split",
+      "purpose": "A latent regime split visible in manifest observables x and y."
+    },
+    {
+      "name": "hidden_split",
+      "purpose": "A latent regime split hidden from manifest-only observers but visible through audit feature z."
+    },
+    {
+      "name": "edge_tension",
+      "purpose": "A split preceded by rising edge tension, testing whether observers detect pre-commitment signals."
+    },
+    {
+      "name": "compression_trap",
+      "purpose": "Weak manifest signal plus strong hidden signal, testing collapse under low resources."
+    },
+    {
+      "name": "feedback_closure",
+      "purpose": "A split amplified by feedback, testing whether observers confuse feedback artifacts with stable regimes."
+    }
+  ]
+}

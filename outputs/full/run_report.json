@@ -1,0 +1,47 @@
+{
+  "benchmark": "DistinctionAtlas",
+  "mean_false_regime_readout": 0.027777777777777776,
+  "mean_hidden_collapse": 0.09953703703703703,
+  "mean_misread_regime": 0.17592592592592593,
+  "mean_readability": 0.8134658024093442,
+  "mechanisms": [
+    "null_stationary",
+    "manifest_split",
+    "hidden_split",
+    "edge_tension",
+    "compression_trap",
+    "feedback_closure"
+  ],
+  "mode": "full_initial",
+  "n_rows": 432,
+  "observers": [
+    "audit_high",
+    "audit_low",
+    "full_ecology",
+    "single_manifest_high",
+    "single_manifest_low",
+    "tension_observer"
+  ],
+  "outputs": {
+    "fig_1": "outputs/full/fig_1_readability_phase.png",
+    "fig_2": "outputs/full/fig_2_error_modes.png",
+    "qualitative_checks_csv": "outputs/full/qualitative_checks.csv",
+    "results_csv": "outputs/full/results.csv",
+    "summary_csv": "outputs/full/summary.csv"
+  },
+  "qualitative_checks_passed": true,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ]
+}

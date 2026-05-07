@@ -1,0 +1,10 @@
+{
+  "benchmark": "DistinctionAtlas",
+  "mode": "conventional_baselines",
+  "n_challenges": 48,
+  "n_evaluations": 192,
+  "outputs": {
+    "paper_table": "outputs/baselines/paper_baseline_table.csv"
+  },
+  "version": "0.4.4"
+}

@@ -1,0 +1,31 @@
+{
+  "benchmark": "DistinctionAtlas",
+  "coverages": [
+    0.2,
+    0.35,
+    0.5,
+    0.65,
+    0.8,
+    1.0
+  ],
+  "mechanisms": [
+    "hidden_split",
+    "compression_trap",
+    "null_stationary"
+  ],
+  "mode": "phase_sweep",
+  "n_rows": 1080,
+  "outputs": {
+    "figures": {
+      "compression_trap": "outputs/phase_sweep/fig_phase_sweep_compression_trap.png",
+      "hidden_split": "outputs/phase_sweep/fig_phase_sweep_hidden_split.png",
+      "null_stationary": "outputs/phase_sweep/fig_phase_sweep_null_stationary.png"
+    },
+    "results_csv": "outputs/phase_sweep/phase_sweep_results.csv"
+  },
+  "resource_budgets": [
+    0.34,
+    0.5,
+    1.0
+  ]
+}

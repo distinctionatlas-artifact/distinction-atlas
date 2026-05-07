@@ -1,0 +1,8 @@
+name,description,passed,value,threshold,comparator
+manifest_visible_to_manifest_observer,Manifest splits should be readable by a high-coverage manifest observer.,True,1.0,0.85,>=
+hidden_collapses_for_manifest_observer,Hidden splits should not be readable through manifest-only access.,True,0.0,0.2,<=
+hidden_rescued_by_audit_observer,Audit access should rescue hidden splits.,True,1.0,0.85,>=
+null_can_trigger_false_regime_readout_under_brittle_projection,A brittle low-resource observer should hallucinate splits on the null control.,True,1.0,0.5,>=
+null_safe_under_full_ecology,The full ecology should avoid false regime readout on the null control.,True,0.0,0.1,<=
+compression_trap_rescued_by_audit,Audit access should make the compression-trap mechanism readable.,True,1.0,0.85,>=
+compression_trap_degrades_manifest_high,A high-coverage manifest-only observer should still struggle with compression traps.,True,0.03136051700909397,0.35,<=

@@ -1,0 +1,36 @@
+{
+  "benchmark": "DistinctionAtlas",
+  "ecology_gain_full_over_manifest_high": 0.4131417911876093,
+  "mean_readability": 0.8120163209926429,
+  "mechanisms": [
+    "null_stationary",
+    "manifest_split",
+    "hidden_split",
+    "edge_tension",
+    "compression_trap",
+    "feedback_closure"
+  ],
+  "mode": "blind_generation_blind_recognition",
+  "n_challenges": 48,
+  "n_result_rows": 288,
+  "n_rows_observed": 5760,
+  "outputs": {
+    "fig_3": "outputs/blind_protocol/fig_3_blind_protocol_summary.png",
+    "fig_4": "outputs/blind_protocol/fig_4_blind_readability_phase.png",
+    "observed_challenge_table": "outputs/blind_protocol/challenge_table_observed.csv",
+    "private_labels_for_scoring": "outputs/blind_protocol/challenge_labels_private_for_scoring.csv",
+    "results_csv": "outputs/blind_protocol/blind_results.csv",
+    "summary_csv": "outputs/blind_protocol/blind_summary.csv"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "shuffle_seed": 991
+}

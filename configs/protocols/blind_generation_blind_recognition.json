@@ -1,0 +1,21 @@
+{
+  "protocol": "blind_generation_blind_recognition",
+  "generator_visibility": "Observers receive only generated observables, never true_regime labels.",
+  "recognition_target": "Recover whether a post-commitment regime distinction is present and align predicted clusters with latent true_regime labels for evaluation only.",
+  "primary_metric": "readability",
+  "secondary_metrics": [
+    "adjusted_rand_index",
+    "false_regime_readout",
+    "hidden_collapse",
+    "misread_regime",
+    "cluster_separation",
+    "split_detection_rate"
+  ],
+  "mvp_scope": "Synthetic controlled trajectories only; real-world datasets can be added later as an external validation layer.",
+  "error_modes": {
+    "false_regime_readout": "Observer detects a split although the generator has no latent split.",
+    "hidden_collapse": "Generator has a latent split but the observer detects no split.",
+    "misread_regime": "Observer detects a split but its predicted distinction does not align with the latent regimes."
+  },
+  "v0_4_note": "Keeps misread_regime as a separate failure mode; v0.4 additionally maps blind outcomes into phase labels via the phase grammar module."
+}

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use DistinctionAtlas, please cite the associated paper."
+title: "DistinctionAtlas: A Generative Benchmark for Interface-Dependent Regime Readability"
+version: "0.4.4"
+date-released: "2026-05-04"
+license: "MIT"
+authors:
+  - name: "Anonymous Authors"
+repository-code: "https://github.com/distinctionatlas-artifact/distinction-atlas"

@@ -1,0 +1,4 @@
+observer,blind_readability_mean,blind_readability_std,split_call_rate,false_worldhood_rate,hidden_collapse_rate,mean_ari,n_challenges,split_rescue_rate,null_rejection_rate
+audit_high,1.0,0.0,1.0,0.0,0.0,1.0,12,1.0,0.0
+full_ecology,1.0,0.0,1.0,0.0,0.0,1.0,12,1.0,0.0
+single_manifest_high,0.0,0.0,0.0,0.0,1.0,0.036411306338058995,12,0.0,0.0

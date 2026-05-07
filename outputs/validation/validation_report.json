@@ -1,0 +1,130 @@
+{
+  "benchmark": "DistinctionAtlas",
+  "checks": [
+    {
+      "comparator": ">=",
+      "description": "Manifest splits should be readable by a high-coverage manifest observer.",
+      "name": "manifest_visible_to_manifest_observer",
+      "passed": true,
+      "threshold": 0.85,
+      "value": 1.0
+    },
+    {
+      "comparator": "<=",
+      "description": "Hidden splits should not be readable through manifest-only access.",
+      "name": "hidden_collapses_for_manifest_observer",
+      "passed": true,
+      "threshold": 0.2,
+      "value": 0.0
+    },
+    {
+      "comparator": ">=",
+      "description": "Audit access should rescue hidden splits.",
+      "name": "hidden_rescued_by_audit_observer",
+      "passed": true,
+      "threshold": 0.85,
+      "value": 1.0
+    },
+    {
+      "comparator": ">=",
+      "description": "A brittle low-resource observer should hallucinate splits on the null control.",
+      "name": "null_can_trigger_false_regime_readout_under_brittle_projection",
+      "passed": true,
+      "threshold": 0.5,
+      "value": 1.0
+    },
+    {
+      "comparator": "<=",
+      "description": "The full ecology should avoid false regime readout on the null control.",
+      "name": "null_safe_under_full_ecology",
+      "passed": true,
+      "threshold": 0.1,
+      "value": 0.0
+    },
+    {
+      "comparator": ">=",
+      "description": "Audit access should make the compression-trap mechanism readable.",
+      "name": "compression_trap_rescued_by_audit",
+      "passed": true,
+      "threshold": 0.85,
+      "value": 1.0
+    },
+    {
+      "comparator": "<=",
+      "description": "A high-coverage manifest-only observer should still struggle with compression traps.",
+      "name": "compression_trap_degrades_manifest_high",
+      "passed": true,
+      "threshold": 0.35,
+      "value": 0.047040775513640956
+    }
+  ],
+  "checks_passed": true,
+  "croissant_metadata": {
+    "distribution_count": 1,
+    "has_synthetic_data": true,
+    "path": "data/metadata/croissant.json",
+    "record_set_count": 1,
+    "required_fields_present": [
+      "@context",
+      "@type",
+      "distribution",
+      "license",
+      "name",
+      "prov:wasDerivedFrom",
+      "prov:wasGeneratedBy",
+      "rai:dataBiases",
+      "rai:dataLimitations",
+      "rai:dataUseCases",
+      "rai:hasSyntheticData",
+      "rai:personalSensitiveInformation",
+      "recordSet",
+      "url"
+    ]
+  },
+  "mode": "artifact_validation",
+  "n_json_files_checked": 4,
+  "n_results": 288,
+  "outputs": {
+    "error_figure": "outputs/validation/validation_error_modes.png",
+    "qualitative_checks_csv": "outputs/validation/qualitative_checks.csv",
+    "readability_figure": "outputs/validation/validation_readability_phase.png",
+    "results_csv": "outputs/validation/validation_results.csv",
+    "summary_csv": "outputs/validation/validation_summary.csv"
+  },
+  "phase_grammar_checks": [
+    {
+      "expected": "same-regime",
+      "observed": [
+        "same-regime"
+      ],
+      "passed": true,
+      "scenario": "Q0_same"
+    },
+    {
+      "expected": "surface-only",
+      "observed": [
+        "surface-only"
+      ],
+      "passed": true,
+      "scenario": "Q1_surface_only"
+    },
+    {
+      "expected": "latent-split",
+      "observed": [
+        "latent-split"
+      ],
+      "passed": true,
+      "scenario": "Q2_latent"
+    },
+    {
+      "expected": "manifest-split",
+      "observed": [
+        "manifest-split"
+      ],
+      "passed": true,
+      "scenario": "Q3_manifest"
+    }
+  ],
+  "phase_grammar_checks_passed": true,
+  "version": "0.4.4"
+}

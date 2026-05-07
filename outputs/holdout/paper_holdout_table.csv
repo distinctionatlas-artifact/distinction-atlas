@@ -1,0 +1,9 @@
+split,observer,blind_readability_mean,split_rescue_rate,hidden_collapse_rate,mean_ari,n_challenges,mechanism_families
+calibration,full_ecology,0.9979161079289669,1.0,0.0,0.7479161079289669,32,null_stationary+manifest_split+hidden_split+edge_tension
+calibration,audit_high,0.9976390575841156,1.0,0.0,0.7476390575841156,32,null_stationary+manifest_split+hidden_split+edge_tension
+calibration,single_manifest_high,0.7402826641739013,0.6666666666666666,0.25,0.5024779393312856,32,null_stationary+manifest_split+hidden_split+edge_tension
+calibration,tension_observer,0.7402826641739013,0.6666666666666666,0.25,0.5054740978758886,32,null_stationary+manifest_split+hidden_split+edge_tension
+heldout_supported_families,audit_high,1.0,1.0,0.0,1.0,24,compression_trap+feedback_closure
+heldout_supported_families,full_ecology,1.0,1.0,0.0,1.0,24,compression_trap+feedback_closure
+heldout_supported_families,tension_observer,0.7364772835214374,0.8333333333333334,0.16666666666666666,0.887035479858682,24,compression_trap+feedback_closure
+heldout_supported_families,single_manifest_high,0.29276709078795565,0.375,0.625,0.5850571522138137,24,compression_trap+feedback_closure

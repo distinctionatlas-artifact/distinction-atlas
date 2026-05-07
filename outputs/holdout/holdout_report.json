@@ -1,0 +1,18 @@
+{
+  "benchmark": "DistinctionAtlas",
+  "calibration_families": [
+    "null_stationary",
+    "manifest_split",
+    "hidden_split",
+    "edge_tension"
+  ],
+  "heldout_families": [
+    "compression_trap",
+    "feedback_closure"
+  ],
+  "mode": "generator_family_holdout",
+  "outputs": {
+    "paper_table": "outputs/holdout/paper_holdout_table.csv"
+  },
+  "version": "0.4.4"
+}

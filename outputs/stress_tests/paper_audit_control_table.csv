@@ -1,0 +1,10 @@
+condition,observer,readability,split_rescue_rate,hidden_collapse_rate,null_rejection_rate
+unaltered_audit,full_ecology,0.9986107386193113,1.0,0.0,1.0
+unaltered_audit,audit_high,0.9984260383894105,1.0,0.0,1.0
+unaltered_audit,single_manifest_high,0.585468947431702,0.55,0.375,1.0
+permuted_audit_within_challenge,single_manifest_high,0.585468947431702,0.55,0.375,1.0
+permuted_audit_within_challenge,full_ecology,0.5821731075907061,0.8,0.16666666666666666,1.0
+permuted_audit_within_challenge,audit_high,0.5641890489400463,0.825,0.14583333333333334,1.0
+irrelevant_audit_noise,full_ecology,0.5970071101344284,0.55,0.375,1.0
+irrelevant_audit_noise,audit_high,0.585468947431702,0.55,0.375,1.0
+irrelevant_audit_noise,single_manifest_high,0.585468947431702,0.55,0.375,1.0

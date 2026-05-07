@@ -1,0 +1,13 @@
+{
+  "version": "0.4.4",
+  "phase_regime_rows": 60,
+  "interface_sweep_rows": 840,
+  "observer_phase_outcome_rows": 16,
+  "figures": [
+    "fig_1_archetypal_split_grammar.png",
+    "fig_2_interface_phase_map.png",
+    "fig_3_regime_overview.png",
+    "fig_4_observer_phase_outcomes.png",
+    "fig_appendix_latent_split_diagnostic.png"
+  ]
+}

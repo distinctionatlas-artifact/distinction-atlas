@@ -1,0 +1,31 @@
+{
+  "benchmark": "DistinctionAtlas",
+  "mean_readability": 0.7642141521414555,
+  "mechanisms": [
+    "null_stationary",
+    "manifest_split",
+    "hidden_split",
+    "compression_trap"
+  ],
+  "mode": "smoke",
+  "n_rows": 96,
+  "observers": [
+    "audit_high",
+    "audit_low",
+    "full_ecology",
+    "single_manifest_high",
+    "single_manifest_low",
+    "tension_observer"
+  ],
+  "outputs": {
+    "phase_figure": "outputs/smoke/fig_readability_phase.png",
+    "results_csv": "outputs/smoke/results.csv",
+    "summary_csv": "outputs/smoke/summary.csv"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

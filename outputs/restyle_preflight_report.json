@@ -1,0 +1,19 @@
+{
+  "benchmark": "DistinctionAtlas",
+  "version": "0.4.4",
+  "mode": "restyled_submission_preflight",
+  "status": "passed_with_url_patch_pending",
+  "checks_completed": [
+    "phase grammar figures regenerated with the Figure 1 color grammar",
+    "paper/main.pdf recompiled after restyling",
+    "scripts/validate_artifact.py passed after restyling",
+    "scripts/set_review_urls.py patched to update Croissant metadata and CITATION.cff after anonymous repo URL is known"
+  ],
+  "pending_external_actions": [
+    "create anonymous reviewer-accessible repository",
+    "run scripts/set_review_urls.py --repo-url <ANONYMOUS_REPO_URL>",
+    "commit and push patched metadata",
+    "optionally run python -u scripts/run_all.py in a clean clone",
+    "upload paper/main.pdf and the final patched supplement zip to OpenReview"
+  ]
+}

@@ -1,0 +1,298 @@
+\documentclass{article}
+
+\usepackage[eandd]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\hypersetup{hidelinks}
+
+\title{DistinctionAtlas: A Generative Benchmark for Interface-Dependent Regime Readability}
+\author{Anonymous Authors}
+
+\newcommand{\DA}{DistinctionAtlas}
+\newcommand{\Read}{\mathrm{Read}}
+\newcommand{\ARI}{\mathrm{ARI}}
+\newcommand{\Dobs}{D_{\mathrm{obs}}}
+\newcommand{\Kgap}{K_{\mathrm{gap}}}
+\newcommand{\Pman}{P_D}
+\graphicspath{{../outputs/phase_grammar/}{../outputs/full/}{../outputs/blind_protocol/}{../outputs/stress_tests/}{../outputs/baselines/}{../outputs/holdout/}{../outputs/hybrid_demo/}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Current evaluations often treat generated regimes as interface-independent: a split exists or does not, and a benchmark score reports success as a property of the trajectory alone. This conflates three non-equivalent objects: visible readout, generator-supported closure, and persistent readable manifestation. We introduce \DA, an executable generative benchmark for interface-dependent regime readability. \DA\ is not a general regime detector; it is a controlled oracle diagnostic for testing whether an evaluation interface can keep unsupported visibility, supported-but-hidden structure, persistent readability, and phantom readout apart. The artifact implements a closure-readout phase grammar that tracks interface-visible difference $\Dobs(t)$, closure separation $\Kgap(t)$, persistent readout evidence $\Pman(t)$, and crossing times $t_D,t_K,t_M$. It connects this classification to a blind generation--blind recognition protocol over controlled generators, conventional baselines, generator-family holdout checks, and audit-channel negative controls. In the released suite, the same supported distinction can be hidden to manifest-only configurations, rescued by audit-capable configurations, hallucinated by brittle low-resource configurations under no-split controls, or made manifest only under particular observation interfaces. \DA\ provides deterministic code, Docker execution, reviewer scripts, generated snapshots, validation checks, and Croissant/RAI metadata.
+\end{abstract}
+
+\section{Introduction}
+
+Many evaluations ask whether a generated trajectory contains a stable structure, mode, split, or regime. Such questions often treat the structure as a property of the trajectory alone. In practice, however, the conclusion can depend on the measurement interface: which channels are visible, how densely the trajectory is queried, what compression budget is allowed, and which auxiliary or audit signals count as evidence. A latent split may be obvious through an audit-capable interface, invisible through a manifest-only interface, falsely inferred by a brittle low-resource interface, or detected but assigned to the wrong distinction.
+
+The central claim of this benchmark is that \emph{visible difference, generator support, and interface readability are non-equivalent}. A process may be visibly separable without a supported regime split; it may contain a supported closure split that available interfaces cannot read; or it may become both supported and persistently readable. Standard trajectory-level scores tend to collapse these cases into a single success or failure. \DA\ turns them into executable evaluation phases.
+
+\paragraph{What is being benchmarked.}
+\DA\ is not a detector that should be used to discover regimes in arbitrary unlabeled data. It is a controlled testbed for evaluating whether a claimed detector or evaluation interface can distinguish four cases that a single trajectory-level score often confounds: unsupported observed separation, supported-but-hidden structure, persistent readable structure, and no-split phantom readout. Existing evaluation habits encourage this collapse when they score only observed separation, use a single feature interface, ignore query coverage or compression, treat latent support and visible readout as the same object, or omit no-split phantom controls.
+
+\paragraph{Terminology for reviewers.}
+No philosophical or cognitive interpretation is required for the terms used below. In this paper, an \emph{evaluation interface} is a fixed measurement-and-decision protocol: it specifies which columns of a generated trajectory are visible, how much of the trajectory is queried, how much compression is allowed, and what threshold produces a split decision. Some code identifiers use the word observer, but the scientific object is an evaluation interface rather than a human subject or philosophical viewpoint. A \emph{closure} split is generator-side support for a persistent latent distinction; it is not a claim about metaphysical reality. A \emph{phase grammar} is only an event-order classifier: it assigns a generated case to same, surface-only/phantom, latent/hidden, or manifest-readable depending on whether readout, generator support, and persistent readability occur.
+
+\DA\ is synthetic by design. The goal is not to model a specific domain, but to isolate failure modes that appear whenever evaluative claims depend on interface access, query coverage, resource constraints, and readout geometry. The benchmark uses generator-defined support as an oracle diagnostic target, analogous to controlled robustness and identifiability suites; it does not claim that closure support is directly observable in unlabeled real systems. The primary contribution is the reusable benchmark environment and protocol. The bundled CSV snapshot is included for inspection and metadata validation, not as the sole object of contribution.
+
+\paragraph{Contributions.}
+We make six contributions. First, we define a closure-readout phase grammar for same-regime, surface-only/phantom, latent/hidden, manifest-readable, and manifest-complement outcomes. Second, we implement this grammar as a deterministic phase diagnostic based on $\Dobs(t)$, $\Kgap(t)$, $\Pman(t)$, and event times $t_D,t_K,t_M$. Third, we introduce controlled generators and readout configurations that vary feature access, query coverage, resource budget, and threshold. Fourth, we implement a blind generation--blind recognition protocol that hides mechanism names and latent labels until scoring. Fifth, we add conventional baselines, generator-family holdout, threshold sensitivity checks, and audit negative controls. Sixth, we release a reviewer-facing artifact with deterministic scripts, Docker support, generated outputs, validation checks, documentation cards, and Croissant-style metadata for the synthetic snapshot \citep{akhtar2024croissant}.
+
+\section{Related work}
+
+\paragraph{Change-point and regime detection.}
+Classical change-point work asks when a sequence changes distribution, using tools such as CUSUM, likelihood segmentation, PELT, or Bayesian online change-point detection \citep{basseville1993detection,adams2007bayesian,killick2012optimal,truong2020selective}. These methods are complementary to \DA. They usually evaluate whether an observed sequence can be segmented, whereas \DA\ asks whether observed readout, generator support, and persistent recoverability agree under a specified interface. A change-point baseline may detect an observed boundary while still failing the benchmark if it cannot distinguish unsupported visibility from a supported but hidden regime.
+
+\paragraph{Evaluation validity and robustness.}
+Benchmark results often change when dataset construction, nuisance variables, or distribution shifts change \citep{torralba2011unbiased,recht2019imagenet,koh2021wilds}. \DA\ focuses on a narrower evaluation-design variable: the measurement interface itself. Feature access, query coverage, compression, and thresholds are treated as first-class protocol choices rather than implementation details. This makes the benchmark closer to a diagnostic stress test than to a model leaderboard.
+
+\paragraph{Benchmark documentation and synthetic diagnostics.}
+Dataset and model documentation standards such as Datasheets, Model Cards, and Croissant make intended use and provenance explicit \citep{gebru2021datasheets,mitchell2019modelcards,akhtar2024croissant}. \DA\ follows that line but packages an executable environment rather than only a static dataset. Its synthetic oracle structure is deliberate: controlled generators make it possible to score failure modes that would be underdetermined in unlabeled real systems. The artifact therefore reports its scope, non-recommended uses, metadata, and reproducibility checks alongside the benchmark scripts.
+
+\section{Evaluation object: phase grammar}
+
+Let $x_{1:T}$ be a generated trajectory. The benchmark has two linked parts. In the readout-interface part, the scorer knows latent post-commitment labels $z_{1:T}$ while each readout configuration sees only its permitted feature streams. In the closure-readout part, each synthetic trace exposes two evidence channels. The first is interface-visible readout difference,
+\begin{equation}
+\Dobs(t) = O_{s,w,\alpha}[D_{\mathrm{raw}}](t),
+\end{equation}
+where $O_{s,w,\alpha}$ is a measurement-compression operator parameterized by observation stride, smoothing width, and readout nonlinearity. The second is closure separation,
+\begin{equation}
+\Kgap(t)=|K_A(t)-K_B(t)|,
+\end{equation}
+which represents generator-supported divergence of the two closure traces. This is the benchmark's operational notion of support: the generator contains a persistent latent split even if a particular readout interface fails to read it. Because this support variable is generator-defined, it is used as an oracle target for controlled evaluation rather than as an estimator available at deployment time. Persistent manifest evidence is measured by a windowed threshold statistic,
+\begin{equation}
+\Pman(t)=\frac{1}{W}\sum_{u=t-\lfloor W/2\rfloor}^{t+\lfloor W/2\rfloor}\mathbb{1}[\Dobs(u)\ge \tau_D].
+\end{equation}
+The event times are
+\begin{equation}
+ t_D=\inf\{t:\Dobs(t)\ge \tau_D\},\quad
+ t_K=\inf\{t:\Kgap(t)\ge \tau_K\},\quad
+ t_M=\inf\{t:\Pman(t)\ge \tau_P,\; t\ge t_K\}.
+\end{equation}
+The nested condition in $t_M$ enforces that manifest readability requires supported closure rather than surface readout alone.
+
+These quantities define the phase grammar. Here ``grammar'' means a finite decision table over event order, not a linguistic or cognitive theory. \emph{Same-regime} cases have neither closure support nor readout. \emph{Surface-only} cases have visible readout without closure support. \emph{Phantom} cases are the interface-side analogue: a split is read under a no-split generator. \emph{Latent} or \emph{hidden} cases have closure support without persistent readable manifestation. \emph{Manifest-readable} cases have closure support and persistent recoverable readout. A stronger \emph{manifest-complement} case is included as a stress test in which both readout and closure are large.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_1_archetypal_split_grammar.png}
+\caption{Archetypal split grammar. Surface-only cases cross the readout threshold while closure never separates; latent cases cross the closure threshold while manifest persistence does not stabilize; manifest cases require closure separation followed by persistent readout. The figure separates three event orders rather than treating them as stronger or weaker versions of one scalar difference.}
+\label{fig:grammar}
+\end{figure}
+
+Figure~\ref{fig:grammar} is the core diagnostic. It shows why a benchmark must separate readout from support: the same apparent ``difference'' can be surface-only, latent, or manifest depending on the ordering of $t_D$, $t_K$, and $t_M$.
+
+\section{Benchmark design}
+
+\paragraph{Phase module.}
+The phase module contains five controlled closure-readout scenarios: \texttt{Q0\_same}, \texttt{Q1\_surface\_only}, \texttt{Q2\_latent}, \texttt{Q3\_manifest}, and \texttt{Q3b\_manifest\_complement}. It also performs an observation-interface sweep over stride and smoothing for a fixed deep split. This tests whether a supported split is latent or manifest under different measurement-compression operators.
+
+\paragraph{Readout-configuration module.}
+The readout-configuration suite contains six trajectory generators. \texttt{null\_stationary} contains no persistent latent split and tests false regime readout. \texttt{manifest\_split} exposes the split through manifest channels $x$ and $y$. \texttt{hidden\_split} hides the split from manifest-only configurations while exposing it through audit channel $z$. \texttt{edge\_tension} adds a rising boundary signal around the split. \texttt{compression\_trap} creates weak manifest evidence and strong hidden evidence. \texttt{feedback\_closure} amplifies the split through a feedback channel, testing whether interfaces confuse closure artifacts with stable regimes.
+
+Readout configurations vary feature access, query coverage, resource budget, and split threshold. The default set includes a brittle low-query manifest configuration, a stronger manifest-only configuration, audit-capable configurations, a tension configuration, and a full-interface configuration that combines manifest, audit, and tension channels. Audit-capable does not mean access to latent labels or mechanism identity: it means access to an auxiliary generated channel whose relation to the latent split must still be recovered by the same deterministic recognition primitive. All configurations use that primitive so that benchmark effects come from readout configuration rather than model-selection variance.
+
+\paragraph{Blind protocol, baselines, and holdout.}
+The blind generation--blind recognition protocol constructs challenge tables with challenge id, time, and observable feature streams. Mechanism names and latent labels are withheld until scoring. The current artifact implements mechanism-name and latent-label blinding, plus a small generator-family holdout in which \texttt{compression\_trap} and \texttt{feedback\_closure} are scored after default interfaces are fixed on the remaining families. For true-split mechanisms, readability rewards both split detection and label alignment:
+\begin{equation}
+\Read(x,z,o)=\mathbb{1}[d_o=1]\cdot \max\{0,\ARI(z,\hat{z}^{(o)})\},
+\end{equation}
+where $d_o$ is the interface split decision and $\ARI$ is adjusted Rand alignment \citep{hubert1985comparing}. For no-split controls, readability is one when the interface rejects a split and zero when it hallucinates one. This scoring separates false regime readout, hidden collapse, and misread regime assignments. We also score observed-gap, CUSUM-style temporal boundary, PCA/two-means, and full-feature clustering baselines under the same grammar.
+
+\section{Results}
+
+The phase-grammar run contains 60 regime rows and 840 interface-sweep rows. The blind protocol contains 48 challenges and 288 configuration--challenge evaluations. Supplementary scripts add 192 conventional-baseline evaluations, 56 generator-family holdout challenges, audit negative controls, threshold perturbations, and a small noisy-background hybrid demonstration. All scripts are deterministic and CPU-only.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.97\linewidth]{fig_2_interface_phase_map.png}
+\caption{Observation interfaces induce a readability phase diagram. The same closure-supported split is held fixed while observation stride and smoothing vary. Some interfaces make the split manifest; others leave it latent. The lower-right panel verifies that deep closure remains split across the interface sweep, so the changing label reflects readout geometry rather than disappearance of the supported distinction.}
+\label{fig:interface}
+\end{figure}
+
+Figure~\ref{fig:interface} shows the main interface result. The generator-supported closure split remains present across the sweep, but manifest probability changes sharply with the measurement-compression operator. This is the operational form of interface dependence: observability is not a neutral reporting choice, but part of the evaluation protocol.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_4_observer_phase_outcomes.png}
+\caption{Blind protocol outcomes expressed as phase labels. Manifest-only configurations either miss supported hidden regimes or overread null controls; audit-capable and full-interface configurations suppress phantom readout while recovering supported splits. The same blind challenges therefore generate different phase outcomes under different readout configurations.}
+\label{fig:observerphases}
+\end{figure}
+
+Figure~\ref{fig:observerphases} translates the blind protocol into the same phase language. The brittle manifest configuration produces phantom and misread outcomes; the stronger manifest-only configuration avoids the null-control phantom but leaves many supported distinctions latent-hidden; audit-capable and full-interface configurations recover the supported regimes while rejecting null controls.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Blind generation--blind recognition summary. FR denotes false regime readout; HC denotes hidden collapse.}
+\label{tab:blind}
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & Readability & Split rescue & Null rejection & FR / HC \\
+\midrule
+\texttt{full\_ecology} & 0.999 & 1.000 & 1.000 & 0.000 / 0.000 \\
+\texttt{audit\_high} & 0.998 & 1.000 & 1.000 & 0.000 / 0.000 \\
+\texttt{audit\_low} & 0.994 & 1.000 & 1.000 & 0.000 / 0.000 \\
+\texttt{tension\_observer} & 0.735 & 0.725 & 1.000 & 0.000 / 0.229 \\
+\texttt{single\_manifest\_high} & 0.585 & 0.550 & 1.000 & 0.000 / 0.375 \\
+\texttt{single\_manifest\_low} & 0.561 & 1.000 & 0.000 & 0.167 / 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:blind} gives the aggregate numbers behind Figure~\ref{fig:observerphases}. The full ecology improves mean blind readability over the strong manifest-only interface by 0.413. The result is not merely that one configuration is more accurate: different configurations induce different phase failures. A trajectory-only or single-interface evaluation would conflate hidden collapse, phantom readout, and manifest readability.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Conventional baselines scored by the same grammar. Observed-only baselines detect some visible splits but collapse supported hidden regimes. Full-feature clustering recovers the suite only when the interface is granted audit/tension access, which is precisely the interface assumption the benchmark makes explicit.}
+\label{tab:baselines}
+\begin{tabular}{lrrrr}
+\toprule
+Baseline & Read. & Rescue & Null reject & FR / HC \\
+\midrule
+observed gap threshold & 0.597 & 0.550 & 1.000 & 0.000 / 0.375 \\
+CUSUM pre/post boundary & 0.167 & 0.000 & 1.000 & 0.000 / 0.833 \\
+PCA two-means visible & 0.374 & 0.250 & 1.000 & 0.000 / 0.625 \\
+full-feature clustering & 0.999 & 1.000 & 1.000 & 0.000 / 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:baselines} connects \DA\ to conventional trajectory-level evaluation. The first three baselines fail because observed separation alone is not the same as generator-supported readability. The fourth succeeds only after granting all generated feature streams; it is therefore a useful sanity check rather than a contradiction of the interface-dependence claim.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Stress and audit-control checks. Threshold perturbations change the split-call tradeoff; audit degradation and negative controls reduce the full-interface advantage. FR denotes false regime readout.}
+\label{tab:stress}
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Full Read. & Full FR & Full HC & Manifest Read. \\
+\midrule
+baseline & 0.999 & 0.000 & 0.000 & 0.585 \\
+threshold $\times 0.8$ & 0.915 & 0.083 & 0.000 & 0.624 \\
+threshold $\times 1.5$ & 0.936 & 0.000 & 0.063 & 0.353 \\
+audit $z$ noise $1.0\sigma$ & 0.746 & 0.000 & 0.208 & 0.585 \\
+audit $z$ noise $2.0\sigma$ & 0.597 & 0.000 & 0.375 & 0.585 \\
+permuted audit, full & 0.582 & -- & 0.167 & 0.585 \\
+irrelevant audit, full & 0.597 & -- & 0.375 & 0.585 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:stress} makes two sanity checks explicit. Lowering thresholds increases false regime readout under no-split controls, raising thresholds increases hidden collapse, and adding noise to the audit stream reduces the full-interface advantage until it approaches the manifest-only baseline. Permuting or replacing the audit stream also collapses rescue, confirming that audit access helps only when it preserves task-relevant generated evidence rather than acting as a label leak.
+
+In the generator-family holdout, audit-capable and full interfaces retain perfect rescue on \texttt{compression\_trap} and \texttt{feedback\_closure}, while \texttt{single\_manifest\_high} drops to 0.293 readability with 0.625 hidden collapse. A supplementary noisy-background hybrid demo reaches the same qualitative conclusion: manifest-only access collapses a supported split, while audit-capable and full interfaces recover it. These checks do not establish broad real-domain validity, but they reduce the chance that the main result is an artifact of one named toy generator.
+
+\section{Artifact and reproducibility}
+
+The artifact is designed for reviewer execution. The fast path is:
+\begin{verbatim}
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -u scripts/validate_artifact.py
+python -u scripts/run_smoke_test.py
+\end{verbatim}
+Full reproduction is:
+\begin{verbatim}
+python -u scripts/run_all.py
+\end{verbatim}
+The phase diagnostics, baselines, stress checks, holdout, and hybrid demo are produced by:
+\begin{verbatim}
+python -u scripts/run_phase_grammar.py
+python -u scripts/run_baselines.py
+python -u scripts/run_stress_tests.py
+python -u scripts/run_holdout.py
+python -u scripts/run_hybrid_demo.py
+\end{verbatim}
+A Docker path is also provided:
+\begin{verbatim}
+docker build -t distinction-atlas .
+docker run --rm -v "$PWD/outputs:/app/outputs" distinction-atlas
+\end{verbatim}
+The validator checks JSON configuration parsing, Croissant/RAI starter-field presence, result-column sanity, bounded readability, qualitative readout-configuration invariants, and phase-grammar invariants such as same-regime, surface-only, latent, and manifest labels.
+
+\section{Limitations}
+
+\DA\ is intentionally synthetic and low-dimensional. Its mechanisms are controlled counterexamples, not simulations of any particular deployed system. The phase grammar uses constructed closure-readout traces to isolate conceptual distinctions; it should not be interpreted as a universal dynamical law. Latent labels are generator-defined and appropriate for controlled evaluation, but they do not solve the harder problem of labeling regimes in unlabeled real-world systems. The default thresholds are part of the benchmark protocol, not universally optimal detectors.
+
+What the benchmark can establish is that interface dependence can be isolated, that visible readout, support, and persistent readability are separable, and that false regime readout and hidden collapse can be tested under controlled conditions. What it cannot establish is a real-world regime label, a universal closure dynamic, a general theory of regime formation, or the superiority of any particular learned detector. The current release includes only a supplementary noisy-background hybrid demo rather than a true external-domain case study; future versions should add learned readout configurations, interactive readout configurations, higher-dimensional streams, adversarial query policies, richer gluing/obstruction tests, and external domain-specific case studies.
+
+\section{Conclusion}
+
+\DA\ makes interface assumptions first-class evaluation variables. By controlling support, readout, query coverage, resource budgets, and scoring protocols, it shows that regime readability is not a bare property of trajectories. A distinction can be visible but unsupported, supported but hidden, supported and manifest-readable, or falsely inferred under a brittle interface. A distinction becomes evaluatively stable only when it survives observation, compression, query limits, and feedback as a recoverable regime.
+
+\begin{thebibliography}{12}
+
+\bibitem[Adams and MacKay(2007)]{adams2007bayesian}
+Adams, R.~P. and MacKay, D.~J.~C.
+\newblock Bayesian online changepoint detection.
+\newblock arXiv:0710.3742, 2007.
+
+\bibitem[Akhtar et~al.(2024)]{akhtar2024croissant}
+Akhtar, M., Benjelloun, O., Conforti, C., Foschini, L., Gijsbers, P., Kuchnik, M., Lhoest, Q., Mattson, P., Vanschoren, J., Wu, C.-J., Zhang, L., and collaborators.
+\newblock Croissant: A metadata format for ML-ready datasets.
+\newblock \emph{NeurIPS Datasets and Benchmarks Track}, 2024.
+
+\bibitem[Basseville and Nikiforov(1993)]{basseville1993detection}
+Basseville, M. and Nikiforov, I.~V.
+\newblock \emph{Detection of Abrupt Changes: Theory and Application}.
+\newblock Prentice Hall, 1993.
+
+\bibitem[Gebru et~al.(2021)]{gebru2021datasheets}
+Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J.~W., Wallach, H., Daum{\'e} III, H., and Crawford, K.
+\newblock Datasheets for datasets.
+\newblock \emph{Communications of the ACM}, 64(12):86--92, 2021.
+
+\bibitem[Hubert and Arabie(1985)]{hubert1985comparing}
+Hubert, L. and Arabie, P.
+\newblock Comparing partitions.
+\newblock \emph{Journal of Classification}, 2:193--218, 1985.
+
+\bibitem[Killick et~al.(2012)]{killick2012optimal}
+Killick, R., Fearnhead, P., and Eckley, I.~A.
+\newblock Optimal detection of changepoints with a linear computational cost.
+\newblock \emph{Journal of the American Statistical Association}, 107(500):1590--1598, 2012.
+
+\bibitem[Koh et~al.(2021)]{koh2021wilds}
+Koh, P.~W., Sagawa, S., Marklund, H., Xie, S.~M., Zhang, M., Balsubramani, A., Hu, W., Yasunaga, M., Phillips, R.~L., Gao, I., Lee, T., David, E., Stavness, I., Guo, W., Earnshaw, B., Haque, I., Beery, S., Leskovec, J., Kundaje, A., Pierson, E., Levine, S., Finn, C., and Liang, P.
+\newblock WILDS: A benchmark of in-the-wild distribution shifts.
+\newblock In \emph{Proceedings of ICML}, 2021.
+
+\bibitem[Mitchell et~al.(2019)]{mitchell2019modelcards}
+Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I.~D., and Gebru, T.
+\newblock Model cards for model reporting.
+\newblock In \emph{Proceedings of the Conference on Fairness, Accountability, and Transparency}, pp. 220--229, 2019.
+
+\bibitem[Recht et~al.(2019)]{recht2019imagenet}
+Recht, B., Roelofs, R., Schmidt, L., and Shankar, V.
+\newblock Do ImageNet classifiers generalize to ImageNet?
+\newblock In \emph{Proceedings of ICML}, 2019.
+
+\bibitem[Torralba and Efros(2011)]{torralba2011unbiased}
+Torralba, A. and Efros, A.~A.
+\newblock Unbiased look at dataset bias.
+\newblock In \emph{CVPR}, 2011.
+
+\bibitem[Truong et~al.(2020)]{truong2020selective}
+Truong, C., Oudre, L., and Vayatis, N.
+\newblock Selective review of offline change point detection methods.
+\newblock \emph{Signal Processing}, 167:107299, 2020.
+
+\end{thebibliography}
+
+\input{checklist_distinctionatlas}
+
+\end{document}

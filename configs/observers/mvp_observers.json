@@ -1,0 +1,46 @@
+{
+  "observers": [
+    {
+      "name": "single_manifest_low",
+      "feature_policy": "manifest",
+      "query_coverage": 0.35,
+      "resource_budget": 0.50,
+      "role": "A brittle single observer that often creates false regime readout from one-dimensional projections."
+    },
+    {
+      "name": "single_manifest_high",
+      "feature_policy": "manifest",
+      "query_coverage": 0.85,
+      "resource_budget": 1.00,
+      "role": "A strong manifest-only observer that recovers visible splits but collapses hidden ones."
+    },
+    {
+      "name": "audit_low",
+      "feature_policy": "audit",
+      "query_coverage": 0.45,
+      "resource_budget": 0.67,
+      "role": "An audit-capable observer with limited query coverage."
+    },
+    {
+      "name": "audit_high",
+      "feature_policy": "audit",
+      "query_coverage": 0.85,
+      "resource_budget": 1.00,
+      "role": "An audit-capable observer that can rescue hidden splits."
+    },
+    {
+      "name": "tension_observer",
+      "feature_policy": "tension",
+      "query_coverage": 0.85,
+      "resource_budget": 1.00,
+      "role": "An observer with access to pre-commitment and boundary tension signals."
+    },
+    {
+      "name": "full_ecology",
+      "feature_policy": "full",
+      "query_coverage": 1.00,
+      "resource_budget": 0.75,
+      "role": "A multi-channel observer ecology used as the high-access reference."
+    }
+  ]
+}

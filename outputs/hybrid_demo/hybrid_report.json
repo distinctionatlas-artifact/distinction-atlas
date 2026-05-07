@@ -1,0 +1,10 @@
+{
+  "benchmark": "DistinctionAtlas",
+  "mode": "hybrid_noisy_background_demo",
+  "not_external_domain_validation": true,
+  "outputs": {
+    "figure": "outputs/hybrid_demo/fig_hybrid_demo.png",
+    "summary": "outputs/hybrid_demo/hybrid_summary.csv"
+  },
+  "version": "0.4.4"
+}

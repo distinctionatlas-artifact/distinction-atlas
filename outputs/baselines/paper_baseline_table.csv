@@ -1,0 +1,5 @@
+baseline,readability_mean,split_rescue_rate,null_rejection_rate,false_regime_readout_rate,hidden_collapse_rate,misaligned_split_rate
+observed_gap_threshold,0.5970071101344284,0.55,1.0,0.0,0.375,0.0
+cusum_prepost_changepoint,0.16666666666666666,0.0,1.0,0.0,0.8333333333333334,0.0
+pca_two_means_visible,0.37361073861931127,0.25,1.0,0.0,0.625,0.0
+full_feature_cluster,0.9986107386193113,1.0,1.0,0.0,0.0,0.0
